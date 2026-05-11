@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Maisha Alam Prova — Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#ffffff;
+  --bg2:#f7f7f5;
+  --bg3:#f0efec;
+  --border:rgba(0,0,0,0.12);
+  --border2:rgba(0,0,0,0.3);
+  --text:#0d0d0d;
+  --muted:#333;
+  --dim:#555;
+  --accent:#2a2a2a;
+  --cube-color:rgba(0,0,0,0.06);
+  --particle-color:rgba(0,0,0,0.15);
+  --line-color:rgba(0,0,0,0.04);
+  --nav-bg:rgba(255,255,255,0.82);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Courier New',monospace;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+canvas#c{
+  position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+.wrap{position:relative;z-index:10}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 2.5rem;
+  background:var(--nav-bg);
+  backdrop-filter:blur(20px);
+  border-bottom:0.5px solid var(--border);
+}
+.nav-logo{font-size:11px;letter-spacing:4px;color:#555;text-transform:uppercase}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{
+  font-size:10px;letter-spacing:2px;color:#444;
+  text-transform:uppercase;text-decoration:none;
+  transition:color 0.3s;cursor:pointer;
+}
+.nav-links a:hover{color:#000}
+
+/* SECTIONS */
+section{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:7rem 2.5rem 5rem;
+}
+
+/* HERO */
+.hero{flex-direction:column;text-align:center;gap:1.8rem}
+.badge{
+  font-size:9px;letter-spacing:4px;color:#444;
+  text-transform:uppercase;
+  border:0.5px solid rgba(0,0,0,0.3);
+  padding:5px 18px;border-radius:999px;
+  display:inline-block;
+  animation:up 1s ease both;
+}
+.hero-name{
+  font-family:'Georgia',serif;
+  font-size:clamp(3.5rem,9vw,6.5rem);
+  font-weight:300;line-height:1;
+  letter-spacing:-2px;color:#111;
+  animation:up 1s 0.1s ease both;
+}
+.hero-name span{
+  display:block;font-style:italic;
+  color:var(--muted);
+  font-size:0.55em;letter-spacing:0px;
+}
+.hero-sub{
+  font-size:12px;color:#444;
+  letter-spacing:0.5px;line-height:2;
+  max-width:500px;
+  animation:up 1s 0.2s ease both;
+}
+.pills{
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+  animation:up 1s 0.3s ease both;
+}
+.pill{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:4px 12px;border-radius:3px;
+  border:0.5px solid rgba(0,0,0,0.25);
+  color:#333;
+}
+.ctas{display:flex;gap:1rem;animation:up 1s 0.4s ease both}
+.btn{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:11px 26px;border-radius:3px;cursor:pointer;
+  text-decoration:none;transition:all 0.3s;
+}
+.btn-dark{background:#111;color:#fff}
+.btn-dark:hover{background:#333}
+.btn-o{background:transparent;color:#333;border:0.5px solid rgba(0,0,0,0.3)}
+.btn-o:hover{color:#000;border-color:#555}
+
+/* ABOUT */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;max-width:860px;width:100%;align-items:start;
+}
+.section-tag{
+  font-size:9px;letter-spacing:4px;color:#555;
+  text-transform:uppercase;margin-bottom:2rem;
+}
+.about-h{
+  font-family:'Georgia',serif;font-size:2.5rem;
+  font-weight:300;line-height:1.2;color:#111;margin-bottom:1.5rem;
+}
+.about-h em{font-style:italic;color:var(--muted)}
+.about-p{font-size:12px;line-height:2.1;color:#333}
+.stat-row{display:flex;flex-direction:column;gap:1rem}
+.stat{
+  border:0.5px solid var(--border);border-radius:6px;
+  padding:1.2rem 1.5rem;background:var(--bg2);
+  transition:border-color 0.3s;
+}
+.stat:hover{border-color:var(--border2)}
+.stat-n{font-size:1.8rem;font-weight:300;color:#111;font-family:'Georgia',serif}
+.stat-l{font-size:9px;letter-spacing:2px;color:#555;text-transform:uppercase;margin-top:4px}
+
+/* SKILLS */
+.skills-wrap{width:100%;max-width:900px}
+.skills-table{
+  width:100%;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:0.5px solid var(--border);border-radius:4px;overflow:hidden;
+}
+.sk{
+  background:var(--bg);padding:1.8rem 1.5rem;
+  transition:background 0.3s;
+}
+.sk:hover{background:var(--bg2)}
+.sk-icon{font-size:18px;margin-bottom:1rem;opacity:0.5;color:#111}
+.sk-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#222;margin-bottom:0.8rem}
+.sk-tags{display:flex;flex-wrap:wrap;gap:5px}
+.sk-tag{
+  font-size:9px;color:#444;
+  background:var(--bg3);
+  border:0.5px solid rgba(0,0,0,0.15);
+  border-radius:2px;padding:2px 7px;letter-spacing:1px;
+}
+
+/* PROJECTS */
+.projects-wrap{width:100%;max-width:920px}
+.proj-filter{
+  display:flex;gap:8px;margin-bottom:2.5rem;flex-wrap:wrap;
+}
+.filt{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 14px;border-radius:2px;cursor:pointer;
+  border:0.5px solid rgba(0,0,0,0.25);
+  color:#333;background:transparent;transition:all 0.2s;
+}
+.filt.active,.filt:hover{
+  border-color:#333;color:#111;
+  background:rgba(0,0,0,0.05);
+}
+.proj-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:1.2rem;
+}
+.pcard{
+  border:0.5px solid var(--border);border-radius:6px;
+  padding:1.8rem;background:var(--bg);
+  transition:all 0.35s;cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.pcard::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,0,0,0.15),transparent);
+  transform:scaleX(0);transition:transform 0.4s;
+}
+.pcard:hover::after{transform:scaleX(1)}
+.pcard:hover{
+  border-color:var(--border2);
+  background:var(--bg2);
+  transform:translateY(-3px);
+  box-shadow:0 8px 32px rgba(0,0,0,0.06);
+}
+.p-cat{font-size:8px;letter-spacing:3px;text-transform:uppercase;color:#555;margin-bottom:1rem}
+.p-title{font-family:'Georgia',serif;font-size:1.1rem;font-weight:300;color:#111;margin-bottom:0.6rem;line-height:1.3}
+.p-desc{font-size:11px;line-height:1.9;color:#333;margin-bottom:1.3rem}
+.p-stack{display:flex;gap:5px;flex-wrap:wrap}
+.p-badge{
+  font-size:8px;letter-spacing:1px;text-transform:uppercase;
+  color:#444;border:0.5px solid rgba(0,0,0,0.15);
+  border-radius:2px;padding:2px 7px;background:var(--bg3);
+}
+.p-arr{position:absolute;top:1.5rem;right:1.5rem;font-size:14px;color:#888;transition:all 0.3s}
+.pcard:hover .p-arr{color:#555;transform:translate(2px,-2px)}
+.pcard.hidden{display:none}
+
+/* CONTACT */
+.contact-sec{flex-direction:column;text-align:center;gap:2.5rem}
+.contact-h{
+  font-family:'Georgia',serif;
+  font-size:clamp(2rem,5vw,3.8rem);
+  font-weight:300;color:#111;line-height:1.1;
+}
+.contact-h em{font-style:italic;color:var(--muted)}
+.clinks{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.clink{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:#333;text-decoration:none;
+  padding:10px 22px;border:0.5px solid rgba(0,0,0,0.25);
+  border-radius:3px;transition:all 0.3s;
+  display:flex;align-items:center;gap:8px;
+}
+.clink:hover{color:#000;border-color:#333;background:var(--bg2)}
+.cemail{font-size:12px;color:#555;font-family:'Georgia',serif;font-style:italic}
+
+footer{
+  padding:1.5rem 2.5rem;
+  border-top:0.5px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--bg);
+}
+footer span{font-size:9px;letter-spacing:2px;color:#555;text-transform:uppercase}
+
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="wrap">
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">MAP · Portfolio</div>
+  <div class="nav-links">
+    <a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">About</a>
+    <a onclick="document.getElementById('skills').scrollIntoView({behavior:'smooth'})">Skills</a>
+    <a onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">Projects</a>
+    <a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="badge">CSE @ AIUB · Dhaka, Bangladesh</div>
+  <h1 class="hero-name">Maisha Alam<span>Prova</span></h1>
+  <p class="hero-sub">Turning complex data into actionable insights through robust software solutions and innovative research.</p>
+  <div class="pills">
+    <span class="pill">AI / ML / LLM</span>
+    <span class="pill">NLP</span>
+    <span class="pill">Full Stack</span>
+    <span class="pill">UI / UX</span>
+    <span class="pill">Java · C# · C++ · PHP</span>
+    <span class="pill">RAG · LangChain · FAISS</span>
+  </div>
+  <div class="ctas">
+    <a class="btn btn-dark" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</a>
+    <a class="btn btn-o" href="https://github.com/MaishaAlamProva" target="_blank">GitHub ↗</a>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about" style="background:var(--bg2)">
+  <div class="about-grid">
+    <div>
+      <p class="section-tag">// 001 — about</p>
+      <h2 class="about-h">Building intelligent<br><em>systems & interfaces</em></h2>
+      <p class="about-p">I'm a Computer Science & Engineering student at AIUB with a passion for AI/ML research and full-stack development. I build everything from fine-tuned LLMs and RAG systems to desktop applications and web platforms — bridging the gap between intelligence and design.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-n">23</div><div class="stat-l">GitHub repositories</div></div>
+      <div class="stat"><div class="stat-n">AI+</div><div class="stat-l">ML · LLM · RAG · NLP focus</div></div>
+      <div class="stat"><div class="stat-n">360°</div><div class="stat-l">Backend to Behance</div></div>
+      <div class="stat"><div class="stat-n">AIUB</div><div class="stat-l">American International Univ, BD</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills" style="flex-direction:column;align-items:center;">
+  <p class="section-tag">// 002 — skills</p>
+  <div class="skills-wrap">
+    <div class="skills-table">
+      <div class="sk">
+        <div class="sk-icon"><i class="ti ti-brain"></i></div>
+        <div class="sk-title">AI / ML / NLP</div>
+        <div class="sk-tags">
+          <span class="sk-tag">PyTorch</span><span class="sk-tag">TensorFlow</span><span class="sk-tag">Scikit-learn</span><span class="sk-tag">LangChain</span><span class="sk-tag">FAISS</span><span class="sk-tag">HuggingFace</span><span class="sk-tag">RAG</span><span class="sk-tag">Groq LLM</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-icon"><i class="ti ti-code"></i></div>
+        <div class="sk-title">Languages</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Python</span><span class="sk-tag">Java</span><span class="sk-tag">C#</span><span class="sk-tag">C++</span><span class="sk-tag">PHP</span><span class="sk-tag">JavaScript</span><span class="sk-tag">R</span><span class="sk-tag">Assembly</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-icon"><i class="ti ti-database"></i></div>
+        <div class="sk-title">Web & Databases</div>
+        <div class="sk-tags">
+          <span class="sk-tag">HTML/CSS</span><span class="sk-tag">PHP</span><span class="sk-tag">MySQL</span><span class="sk-tag">SQLite</span><span class="sk-tag">Oracle</span><span class="sk-tag">FastAPI</span><span class="sk-tag">XAMPP</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-icon"><i class="ti ti-tool"></i></div>
+        <div class="sk-title">Tools & Environments</div>
+        <div class="sk-tags">
+          <span class="sk-tag">VS Code</span><span class="sk-tag">Visual Studio</span><span class="sk-tag">Jupyter</span><span class="sk-tag">Colab</span><span class="sk-tag">Git</span><span class="sk-tag">Postman</span><span class="sk-tag">MATLAB</span><span class="sk-tag">RStudio</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-icon"><i class="ti ti-palette"></i></div>
+        <div class="sk-title">Design & QA</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Figma</span><span class="sk-tag">Behance</span><span class="sk-tag">AutoCAD</span><span class="sk-tag">OpenGL</span><span class="sk-tag">SQA</span><span class="sk-tag">Test Cases</span>
+        </div>
+      </div>
+      <div class="sk">
+        <div class="sk-icon"><i class="ti ti-device-desktop"></i></div>
+        <div class="sk-title">Platforms & OS</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Linux</span><span class="sk-tag">Ubuntu</span><span class="sk-tag">Windows</span><span class="sk-tag">VirtualBox</span><span class="sk-tag">DOSBox</span><span class="sk-tag">Multisim</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section id="projects" style="flex-direction:column;align-items:center;width:100%;background:var(--bg2)">
+  <p class="section-tag">// 003 — projects</p>
+  <div class="projects-wrap">
+    <div class="proj-filter">
+      <button class="filt active" onclick="filter('all',this)">All</button>
+      <button class="filt" onclick="filter('ai',this)">AI / ML / NLP</button>
+      <button class="filt" onclick="filter('software',this)">Software</button>
+      <button class="filt" onclick="filter('web',this)">Web</button>
+      <button class="filt" onclick="filter('design',this)">Design & Graphics</button>
+    </div>
+    <div class="proj-grid" id="pg">
+
+      <div class="pcard" data-cat="ai" onclick="window.open('https://github.com/MaishaAlamProva/AI-Generated-Text-Detection-Using-BERT-and-DeBERTa','_blank')">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">AI · NLP</div>
+        <div class="p-title">AI-Generated Text Detection</div>
+        <div class="p-desc">Fine-tuned BERT and DeBERTa models on a labeled HuggingFace dataset for high-accuracy classification of AI vs human writing.</div>
+        <div class="p-stack"><span class="p-badge">Python</span><span class="p-badge">BERT</span><span class="p-badge">DeBERTa</span><span class="p-badge">HuggingFace</span></div>
+      </div>
+
+      <div class="pcard" data-cat="ai" onclick="window.open('https://github.com/MaishaAlamProva/RAG-based-AI-Document-Assistant','_blank')">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">AI · RAG · LLM</div>
+        <div class="p-title">RAG-based AI Document Assistant</div>
+        <div class="p-desc">Production-ready RAG system using FastAPI, LangChain, FAISS and Groq LLM. PDF Q&A with real-time web UI and vector search.</div>
+        <div class="p-stack"><span class="p-badge">LangChain</span><span class="p-badge">FAISS</span><span class="p-badge">FastAPI</span><span class="p-badge">Groq LLM</span></div>
+      </div>
+
+      <div class="pcard" data-cat="ai">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">AI · LLM Agent</div>
+        <div class="p-title">M_PRO-AI-V3 Coding Agent</div>
+        <div class="p-desc">Coding architect agent with long-term memory for project rules and automated code review using Groq LLM, FAISS, and LangChain.</div>
+        <div class="p-stack"><span class="p-badge">Groq LLM</span><span class="p-badge">FAISS</span><span class="p-badge">LangChain</span><span class="p-badge">Python</span></div>
+      </div>
+
+      <div class="pcard" data-cat="ai">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">ML · Computer Vision</div>
+        <div class="p-title">Plant Disease Classifier</div>
+        <div class="p-desc">Transfer Learning using MobileNetV2 with custom classification head. Data augmentation, dropout regularization and Adam optimizer.</div>
+        <div class="p-stack"><span class="p-badge">TensorFlow</span><span class="p-badge">MobileNetV2</span><span class="p-badge">Python</span></div>
+      </div>
+
+      <div class="pcard" data-cat="ai">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">ML · Data Science</div>
+        <div class="p-title">Credit Default Prediction</div>
+        <div class="p-desc">Comparative analysis of ML models (LightGBM, Scikit-learn) using Lending Club dataset for financial risk assessment.</div>
+        <div class="p-stack"><span class="p-badge">LightGBM</span><span class="p-badge">Scikit-learn</span><span class="p-badge">Python</span><span class="p-badge">Pandas</span></div>
+      </div>
+
+      <div class="pcard" data-cat="ai">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">NLP · Classification</div>
+        <div class="p-title">Fake News Detector</div>
+        <div class="p-desc">NLP pipeline for Real vs Fake news detection using text preprocessing, feature engineering and classification models.</div>
+        <div class="p-stack"><span class="p-badge">NLP</span><span class="p-badge">Python</span><span class="p-badge">Scikit-learn</span></div>
+      </div>
+
+      <div class="pcard" data-cat="ai">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">ML · R · Climate</div>
+        <div class="p-title">Climate Risk Prediction</div>
+        <div class="p-desc">R-based framework using TF-IDF and PCA to analyse climate research abstracts and predict risk categories.</div>
+        <div class="p-stack"><span class="p-badge">R</span><span class="p-badge">TF-IDF</span><span class="p-badge">PCA</span></div>
+      </div>
+
+      <div class="pcard" data-cat="ai">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">ML · R · Statistics</div>
+        <div class="p-title">Mental Health EDA</div>
+        <div class="p-desc">Rigorous statistical analysis in R studying academic pressure and lifestyle, with advanced IQR-based outlier detection.</div>
+        <div class="p-stack"><span class="p-badge">R</span><span class="p-badge">EDA</span><span class="p-badge">Statistics</span></div>
+      </div>
+
+      <div class="pcard" data-cat="software" onclick="window.open('https://github.com/MaishaAlamProva/ETicketingJavaProject','_blank')">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">Software · Java</div>
+        <div class="p-title">E-Ticketing System</div>
+        <div class="p-desc">Robust Java-based ticket management platform handling booking, cancellation, and seat allocation workflows.</div>
+        <div class="p-stack"><span class="p-badge">Java</span><span class="p-badge">OOP</span></div>
+      </div>
+
+      <div class="pcard" data-cat="software" onclick="window.open('https://github.com/MaishaAlamProva/EmployeeManagementSysDesktopDotnet','_blank')">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">Software · C# · .NET</div>
+        <div class="p-title">Employee Management System</div>
+        <div class="p-desc">Desktop application with role-based access, employee records, and integrated SQL Server database tracking.</div>
+        <div class="p-stack"><span class="p-badge">C#</span><span class="p-badge">.NET</span><span class="p-badge">SQL Server</span></div>
+      </div>
+
+      <div class="pcard" data-cat="software">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">Software · C# · .NET</div>
+        <div class="p-title">Apartment Management Software</div>
+        <div class="p-desc">Role-based portals for owners and tenants. Manages unit availability, rent records, and maintenance requests.</div>
+        <div class="p-stack"><span class="p-badge">C#</span><span class="p-badge">.NET</span><span class="p-badge">SQL</span></div>
+      </div>
+
+      <div class="pcard" data-cat="software">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">Software · Database</div>
+        <div class="p-title">University Management System</div>
+        <div class="p-desc">Full lifecycle project including ER modeling, SQL normalization, and comprehensive student & faculty management.</div>
+        <div class="p-stack"><span class="p-badge">SQL</span><span class="p-badge">Oracle</span><span class="p-badge">ER Modeling</span></div>
+      </div>
+
+      <div class="pcard" data-cat="web" onclick="window.open('https://github.com/MaishaAlamProva/Air-Quality-Index-','_blank')">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">Web · Full Stack</div>
+        <div class="p-title">Air Quality Index App</div>
+        <div class="p-desc">Full-stack platform for real-time air quality tracking across Bangladesh with secure auth and dynamic regional monitoring.</div>
+        <div class="p-stack"><span class="p-badge">PHP</span><span class="p-badge">MySQL</span><span class="p-badge">HTML/CSS</span></div>
+      </div>
+
+      <div class="pcard" data-cat="web">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">Web · PHP</div>
+        <div class="p-title">Online Quiz System</div>
+        <div class="p-desc">Role-based PHP/MySQL platform for educational assessment with admin quiz management, timed exams, and automated scoring.</div>
+        <div class="p-stack"><span class="p-badge">PHP</span><span class="p-badge">MySQL</span><span class="p-badge">JavaScript</span></div>
+      </div>
+
+      <div class="pcard" data-cat="design" onclick="window.open('https://github.com/MaishaAlamProva/EcoShop-UI-Design-Functional-Quality-Assurance','_blank')">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">Design · QA</div>
+        <div class="p-title">EcoShop UI & QA</div>
+        <div class="p-desc">Comprehensive test case execution and quality assurance for sustainable e-commerce — validated inventory across multiple categories.</div>
+        <div class="p-stack"><span class="p-badge">SQA</span><span class="p-badge">UI Testing</span><span class="p-badge">Figma</span></div>
+      </div>
+
+      <div class="pcard" data-cat="design">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">Graphics · C++ · OpenGL</div>
+        <div class="p-title">JourneyByBus 2D Animation</div>
+        <div class="p-desc">A 2D animated simulation of a bus journey developed using C++ and OpenGL with custom-rendered environments.</div>
+        <div class="p-stack"><span class="p-badge">C++</span><span class="p-badge">OpenGL</span></div>
+      </div>
+
+      <div class="pcard" data-cat="design">
+        <span class="p-arr">↗</span>
+        <div class="p-cat">Design · Engineering</div>
+        <div class="p-title">Canteen Plan (AutoCAD)</div>
+        <div class="p-desc">Civil and electrical layout design for a canteen compliant with BNBC standards, drawn in AutoCAD.</div>
+        <div class="p-stack"><span class="p-badge">AutoCAD</span><span class="p-badge">BNBC</span><span class="p-badge">Civil Design</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact-sec" id="contact">
+  <p class="section-tag">// 004 — contact</p>
+  <h2 class="contact-h">Let's build something<br><em>remarkable together</em></h2>
+  <div class="clinks">
+    <a class="clink" href="mailto:prova25nov@gmail.com"><i class="ti ti-mail"></i> prova25nov@gmail.com</a>
+    <a class="clink" href="https://github.com/MaishaAlamProva" target="_blank"><i class="ti ti-brand-github"></i> GitHub</a>
+    <a class="clink" href="https://linkedin.com/in/maisha-alam-prova" target="_blank"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+    <a class="clink" href="https://www.behance.net/maishaalamprova" target="_blank"><i class="ti ti-brand-behance"></i> Behance</a>
+  </div>
+  <div class="cemail">AIUB · Dhaka, Bangladesh · Available for opportunities</div>
+</section>
+
+<footer>
+  <span>Maisha Alam Prova · 2025</span>
+  <span>AI · ML · Engineering · Design</span>
+</footer>
+
+</div><!-- end .wrap -->
+
+<script>
+/* ── Filter ── */
+function filter(cat, btn) {
+  document.querySelectorAll('.filt').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pcard').forEach(c => {
+    c.classList.toggle('hidden', cat !== 'all' && c.dataset.cat !== cat);
+  });
+}
+
+/* ── 3D Canvas Background (light theme) ── */
+const cv = document.getElementById('c');
+const cx = cv.getContext('2d');
+let W, H, mouse = { x: 0, y: 0 };
+
+function resize() { W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+document.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+/* particles */
+const pts = Array.from({ length: 120 }, () => ({
+  x: Math.random() * window.innerWidth,
+  y: Math.random() * window.innerHeight,
+  vx: (Math.random() - .5) * .22,
+  vy: (Math.random() - .5) * .18,
+  r: Math.random() * 1 + .3,
+  a: Math.random() * .18 + .04,
+  ba: 0
+}));
+pts.forEach(p => p.ba = p.a);
+
+/* cubes */
+function mkCube() {
+  return {
+    x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+    s: Math.random() * 32 + 12,
+    rx: Math.random() * Math.PI * 2, ry: Math.random() * Math.PI * 2, rz: Math.random() * Math.PI * 2,
+    drx: (Math.random() - .5) * .004, dry: (Math.random() - .5) * .004, drz: (Math.random() - .5) * .003,
+    vx: (Math.random() - .5) * .16, vy: (Math.random() - .5) * .12,
+    op: Math.random() * .045 + .01
+  };
+}
+const cubes = Array.from({ length: 7 }, mkCube);
+const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+
+function rot(p, rx, ry, rz) {
+  let { x, y, z } = p, c, s, t;
+  c = Math.cos(rx); s = Math.sin(rx); t = c * y - s * z; z = s * y + c * z; y = t;
+  c = Math.cos(ry); s = Math.sin(ry); t = c * x + s * z; z = -s * x + c * z; x = t;
+  c = Math.cos(rz); s = Math.sin(rz); t = c * x - s * y; y = s * x + c * y; x = t;
+  return { x, y, z };
+}
+function proj(cb, px, py, pz) {
+  const fov = 280, z = pz + 280;
+  return { x: cb.x + px * fov / z, y: cb.y + py * fov / z };
+}
+
+function draw() {
+  requestAnimationFrame(draw);
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = '#ffffff';
+  cx.fillRect(0, 0, W, H);
+
+  /* draw cubes */
+  cubes.forEach(cb => {
+    cb.rx += cb.drx; cb.ry += cb.dry; cb.rz += cb.drz;
+    cb.x += cb.vx; cb.y += cb.vy;
+    if (cb.x < -80 || cb.x > W + 80) cb.vx *= -1;
+    if (cb.y < -80 || cb.y > H + 80) cb.vy *= -1;
+    const s = cb.s;
+    const v = [
+      {x:-s,y:-s,z:-s},{x:s,y:-s,z:-s},{x:s,y:s,z:-s},{x:-s,y:s,z:-s},
+      {x:-s,y:-s,z:s},{x:s,y:-s,z:s},{x:s,y:s,z:s},{x:-s,y:s,z:s}
+    ].map(p => rot(p, cb.rx, cb.ry, cb.rz));
+    cx.strokeStyle = `rgba(0,0,0,${cb.op})`;
+    cx.lineWidth = .6;
+    edges.forEach(([a, b]) => {
+      const pa = proj(cb, v[a].x, v[a].y, v[a].z);
+      const pb = proj(cb, v[b].x, v[b].y, v[b].z);
+      cx.beginPath(); cx.moveTo(pa.x, pa.y); cx.lineTo(pb.x, pb.y); cx.stroke();
+    });
+  });
+
+  /* draw particles */
+  pts.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    if (p.x < 0 || p.x > W) p.vx *= -1;
+    if (p.y < 0 || p.y > H) p.vy *= -1;
+    const d = Math.hypot(mouse.x - p.x, mouse.y - p.y);
+    p.a = d < 100 ? Math.min(.5, p.ba + (100 - d) / 200) : p.ba;
+    cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    cx.fillStyle = `rgba(0,0,0,${p.a})`; cx.fill();
+  });
+
+  /* draw connections */
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+      const d = Math.hypot(dx, dy);
+      if (d < 65) {
+        cx.beginPath(); cx.moveTo(pts[i].x, pts[i].y); cx.lineTo(pts[j].x, pts[j].y);
+        cx.strokeStyle = `rgba(0,0,0,${.03 * (1 - d / 65)})`;
+        cx.lineWidth = .3; cx.stroke();
+      }
+    }
+  }
+}
+draw();
+</script>
+</body>
+</html>
